@@ -1,5 +1,6 @@
 package net.dafer61.helloworldmod;
 
+import net.dafer61.helloworldmod.block.ModBlocks;
 import net.dafer61.helloworldmod.item.ModItems;
 import org.slf4j.Logger;
 
@@ -45,6 +46,7 @@ public class HelloworldMod {
         NeoForge.EVENT_BUS.register(this);
 
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -60,6 +62,10 @@ public class HelloworldMod {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.KAKA);
+        }
+
+        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS){
+            event.accept(ModBlocks.KAKA_BLOCK);
         }
     }
 
